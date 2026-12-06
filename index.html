@@ -29,10 +29,10 @@
       --input: #0e1014;
       --text: #f4f5f7;
       --muted: #9fa6b2;
-      --brand: #bfabff;
-      --brand-hover: #d3c4ff;
-      --brand-soft: rgba(191, 171, 255, 0.14);
-      --brand-border: rgba(191, 171, 255, 0.45);
+      --brand: #79d6ca;
+      --brand-hover: #a4e7de;
+      --brand-soft: rgba(121, 214, 202, 0.14);
+      --brand-border: rgba(121, 214, 202, 0.45);
       --brand-ink: #0b0c0e;
       --chrome: #d2d8e2;
       --star: #e5c158;
@@ -302,8 +302,8 @@
       overflow: hidden;
       min-height: clamp(580px, calc(100svh - 82px), 780px);
       display: flex;
-      align-items: center;
-      padding-block: clamp(44px, 6vw, 84px) clamp(56px, 7.5vw, 96px);
+      align-items: start;
+      padding-block: clamp(44px, 4.5vw, 72px) clamp(56px, 7.5vw, 96px);
       background: #050608;
       border-radius: 0 0 28px 28px;
     }
@@ -319,7 +319,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 62% 52%;
+      object-position: 86% 52%;
     }
     .hero-media::before {
       content: "";
@@ -547,18 +547,15 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(5, 6, 8, 0) 45%, rgba(19, 21, 26, 0.55) 100%);
+      background: linear-gradient(180deg, transparent 53%, rgba(8, 10, 12, 0.74) 80%, #080a0c 100%);
     }
     .service-card-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 57%;
       transition: transform 480ms var(--ease);
     }
-    .service-card-media--tint img { object-position: center 54%; }
-    .service-card-media--rain img { object-position: center 44%; }
-    .service-card-media--polish img { object-position: 44% center; }
-    .service-card-media--care img { object-position: center 65%; }
 
     .service-card-body {
       display: flex;
@@ -568,6 +565,9 @@
       gap: 10px;
     }
     .service-card-title {
+      position: absolute;
+      z-index: 1;
+      inset: auto clamp(16px, 2.4vw, 26px) clamp(14px, 2vw, 22px);
       font-size: clamp(1.16rem, 1.55vw, 1.38rem);
       font-weight: 800;
       letter-spacing: -0.025em;
@@ -661,23 +661,16 @@
     /* Works Gallery */
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 24px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 38px) clamp(12px, 2vw, 24px);
     }
-    .work {
-      display: flex;
-      flex-direction: column;
-      grid-column: span 6;
-    }
-    .work--feature { grid-column: span 7; }
-    .work--detail { grid-column: span 5; align-self: end; }
 
     .work-photo {
       display: block;
       position: relative;
       overflow: hidden;
       width: 100%;
-      aspect-ratio: 1.75;
+      aspect-ratio: 3 / 2;
       padding: 0;
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -685,8 +678,6 @@
       color: var(--text);
       transition: border-color 240ms var(--ease);
     }
-    .work--feature .work-photo { aspect-ratio: 1.54; }
-    .work--detail .work-photo { aspect-ratio: 4 / 3; }
     .work-photo:hover { border-color: var(--brand-border); }
     .work-photo img {
       width: 100%;
@@ -694,10 +685,6 @@
       object-fit: cover;
       transition: transform 520ms var(--ease);
     }
-    .work-photo--sonata img { object-position: center 47%; }
-    .work-photo--kia img { object-position: center 55%; }
-    .work-photo--changan img { object-position: center 65%; }
-    .work-photo--headlight img { object-position: 44% center; }
 
     .photo-zoom {
       display: grid;
@@ -721,17 +708,11 @@
     }
     .work figcaption {
       margin-top: 12px;
-      display: grid;
-      gap: 3px;
     }
     .work-title {
-      font-size: 1.08rem;
+      font-size: clamp(0.82rem, 1.5vw, 1.08rem);
       font-weight: 750;
       color: var(--text);
-    }
-    .work-tag {
-      font-size: 0.9rem;
-      color: var(--muted);
     }
     .works-note {
       margin-top: 16px;
@@ -1579,7 +1560,7 @@
       border: 1.5px solid var(--brand);
       background: var(--surface-elevated);
       color: var(--brand);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(191, 171, 255, 0.14);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56), 0 0 0 1px var(--brand-soft);
       transition: transform 200ms var(--ease), background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
     }
     .chat-widget-toggle .icon { width: 24px; height: 24px; }
@@ -1746,12 +1727,18 @@
     /* Responsive */
     @media (max-width: 1020px) {
       .nav { gap: 16px; }
-      .hero-media img { width: 100%; object-position: 65% 58%; }
+      .hero { padding-block-start: clamp(32px, 5vw, 52px); }
+      .hero-media img {
+        inset: auto 0 0;
+        object-position: center 60%;
+      }
+      .hero-media::before {
+        background:
+          linear-gradient(180deg, #050608 0%, #050608 27%, rgba(5, 6, 8, 0.65) 45%, rgba(5, 6, 8, 0) 68%, rgba(5, 6, 8, 0.33) 100%);
+      }
       .about-grid,
       .quote-band,
       .contact-layout { grid-template-columns: minmax(0, 1fr); }
-      .work--feature, .work--detail { grid-column: span 6; }
-      .work--feature .work-photo, .work--detail .work-photo { aspect-ratio: 3 / 2; }
       .review-card[data-pos="center"],
       .review-card[data-pos="prev"],
       .review-card[data-pos="next"] {
@@ -1776,19 +1763,12 @@
 
       .hero {
         min-height: clamp(500px, calc(100svh - 64px), 740px);
-        align-items: start;
         padding-block: 24px 28px;
         border-radius: 0 0 20px 20px;
       }
       .hero-media img {
-        inset: auto 0 0 0;
-        width: 100%;
-        height: 68%;
-        object-position: 74% 64%;
-      }
-      .hero-media::before {
-        background:
-          linear-gradient(180deg, #050608 0%, #050608 32%, rgba(5, 6, 8, 0.72) 48%, rgba(5, 6, 8, 0.10) 72%, rgba(5, 6, 8, 0.52) 100%);
+        height: 72%;
+        object-position: center 78%;
       }
       .hero-copy h1 { font-size: clamp(1.38rem, 6.1vw, 2.05rem); line-height: 1.18; }
       .hero-copy p { margin-top: 12px; font-size: 0.94rem; color: #d6dbe4; }
@@ -1804,10 +1784,10 @@
       .service-subbtn { padding: 11px 6px 11px 8px; gap: 6px 10px; }
       .service-subbtn:hover { padding-left: 12px; }
 
-      .works-grid { grid-template-columns: minmax(0, 1fr); }
-      .work, .work--feature, .work--detail { grid-column: auto; }
-      .work-photo, .work--feature .work-photo { aspect-ratio: 3 / 2; }
-      .work--detail .work-photo { aspect-ratio: 16 / 9; }
+      .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .work figcaption { margin-top: 6px; }
+      .photo-zoom { width: 32px; height: 32px; right: 6px; bottom: 6px; }
+      .photo-zoom .icon { width: 15px; height: 15px; }
 
       .review-card[data-pos="center"] { width: 100%; }
       .review-card[data-pos="prev"],
@@ -1856,7 +1836,6 @@
       .header-cta { min-height: 44px; padding: 6px 11px; font-size: 0.76rem; }
       .hero { min-height: 540px; padding-block: 18px 24px; }
       .hero-copy h1 { font-size: clamp(1.04rem, 5vw, 1.48rem); }
-      .hero-media img { height: 58%; object-position: 72% 68%; }
       .social-pill { flex: 1 1 auto; justify-content: center; }
       .chat-widget-toggle { width: 50px; height: 50px; }
       .chat-widget-toggle .icon { width: 22px; height: 22px; }
@@ -1975,7 +1954,10 @@
     <!-- 1. Hero (reference-matched dark full-bleed showcase) -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media">
-        <img src="assets/hero-studio-nn.webp" alt="Матовая фиолетовая BMW с рамкой Н&amp;Н и включёнными фарами в тёмной студии детейлинга Н&amp;Н на фоне автомобилей клиентов" width="2064" height="1152" fetchpriority="high">
+        <picture>
+          <source media="(max-width: 1020px)" srcset="assets/hero-amg-lineup-mobile.webp" width="900" height="1125">
+          <img src="assets/hero-amg-lineup.webp" alt="Матовый Mercedes-AMG GT с включёнными фарами, за ним BMW X6 и Mercedes-Benz G-Class" width="1672" height="941" fetchpriority="high">
+        </picture>
       </div>
       <div class="wrap hero-content">
         <div class="hero-copy">
@@ -2050,11 +2032,11 @@
 
         <div class="service-cards">
           <article class="service-card" data-group="tint">
-            <div class="service-card-media service-card-media--tint">
-              <img src="assets/work-kia-studio.webp" alt="Kia Rio X-Line с тонированными стёклами и табличкой Н&amp;Н" width="1536" height="1024" decoding="async">
+            <div class="service-card-media">
+              <img src="assets/car-photos/bmw-x5-g05.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+              <h3 class="service-card-title">Тонирование</h3>
             </div>
             <div class="service-card-body">
-              <h3 class="service-card-title">Тонирование</h3>
               <p class="service-card-desc">Оклеиваем боковые и лобовое стёкла, а также заднюю полусферу. Подбираем светопропускание под ваш автомобиль.</p>
               <div class="service-sublist">
                 <button type="button" class="service-subbtn" data-service="tint-side" aria-haspopup="dialog">
@@ -2077,11 +2059,11 @@
           </article>
 
           <article class="service-card" data-group="rain">
-            <div class="service-card-media service-card-media--rain">
-              <img src="assets/work-sonata-studio.webp" alt="Hyundai Sonata с обработанными стёклами и табличкой Н&amp;Н" width="1536" height="1024" decoding="async">
+            <div class="service-card-media">
+              <img src="assets/car-photos/mercedes-g-class.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+              <h3 class="service-card-title">Антидождь</h3>
             </div>
             <div class="service-card-body">
-              <h3 class="service-card-title">Антидождь</h3>
               <p class="service-card-desc">Гидрофобное покрытие отталкивает воду и дорожную грязь со стёкол, улучшая обзор в дождь и на трассе.</p>
               <div class="service-sublist">
                 <button type="button" class="service-subbtn" data-service="rain-side" aria-haspopup="dialog">
@@ -2104,11 +2086,11 @@
           </article>
 
           <article class="service-card" data-group="polish">
-            <div class="service-card-media service-card-media--polish">
-              <img src="assets/work-headlight.webp" alt="Прозрачная фара автомобиля после полировки и оклейки защитной плёнкой в Н&amp;Н" width="1000" height="420" decoding="async">
+            <div class="service-card-media">
+              <img src="assets/car-photos/infiniti-q50.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+              <h3 class="service-card-title">Полировка и оклейка</h3>
             </div>
             <div class="service-card-body">
-              <h3 class="service-card-title">Полировка и оклейка</h3>
               <p class="service-card-desc">Возвращаем глубокий блеск кузову с керамикой, полируем мутную оптику и защищаем фары плёнкой от пескоструя.</p>
               <div class="service-sublist">
                 <button type="button" class="service-subbtn" data-service="ceramic" aria-haspopup="dialog">
@@ -2131,11 +2113,11 @@
           </article>
 
           <article class="service-card" data-group="care">
-            <div class="service-card-media service-card-media--care">
-              <img src="assets/work-changan-studio.webp" alt="Changan UNI-S с серебристым кузовом и табличкой Н&amp;Н" width="1536" height="1024" decoding="async">
+            <div class="service-card-media">
+              <img src="assets/car-photos/bmw-x6-f16.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+              <h3 class="service-card-title">Салон и ремонт стёкол</h3>
             </div>
             <div class="service-card-body">
-              <h3 class="service-card-title">Салон и ремонт стёкол</h3>
               <p class="service-card-desc">Проводим химчистку и озонирование салона от посторонних запахов, а также аккуратно ремонтируем сколы на стёклах.</p>
               <div class="service-sublist">
                 <button type="button" class="service-subbtn" data-service="clean" aria-haspopup="dialog">
@@ -2174,48 +2156,100 @@
         </div>
 
         <div class="works-grid">
-          <figure class="work work--feature">
-            <button type="button" class="work-photo work-photo--sonata" aria-label="Увеличить фото: Hyundai Sonata" aria-haspopup="dialog">
-              <img src="assets/work-sonata-studio.webp" alt="Белый Hyundai Sonata с атермальной плёнкой, тонированными боковыми стёклами и табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: Mercedes-AMG GT" aria-haspopup="dialog">
+              <img src="assets/car-photos/mercedes-amg-gt.webp" alt="Матовый графитовый Mercedes-AMG GT с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
               <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
             </button>
-            <figcaption>
-              <span class="work-title">Hyundai Sonata</span>
-              <span class="work-tag">Атермальная плёнка на лобовое и тонировка боковых стёкол</span>
-            </figcaption>
-          </figure>
-
-          <figure class="work work--detail">
-            <button type="button" class="work-photo work-photo--headlight" aria-label="Увеличить фото: полировка и оклейка фар" aria-haspopup="dialog">
-              <img src="assets/work-headlight.webp" alt="Крупный план прозрачной фары тёмного автомобиля после полировки и защиты в боксе" width="1000" height="420" loading="lazy" decoding="async">
-              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
-            </button>
-            <figcaption>
-              <span class="work-title">Оптика после полировки</span>
-              <span class="work-tag">Полировка и оклейка фар защитной плёнкой</span>
-            </figcaption>
+            <figcaption class="work-title">Mercedes-AMG GT</figcaption>
           </figure>
 
           <figure class="work">
-            <button type="button" class="work-photo work-photo--kia" aria-label="Увеличить фото: Kia Rio X-Line" aria-haspopup="dialog">
-              <img src="assets/work-kia-studio.webp" alt="Серебристо-бежевый Kia Rio X-Line с тонировкой стёкол и номерной табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: Mercedes-Benz G-Class" aria-haspopup="dialog">
+              <img src="assets/car-photos/mercedes-g-class.webp" alt="Чёрный Mercedes-Benz G-Class с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
               <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
             </button>
-            <figcaption>
-              <span class="work-title">Kia Rio X-Line</span>
-              <span class="work-tag">Тонирование стёкол и полоса на лобовое</span>
-            </figcaption>
+            <figcaption class="work-title">Mercedes-Benz G-Class</figcaption>
           </figure>
 
           <figure class="work">
-            <button type="button" class="work-photo work-photo--changan" aria-label="Увеличить фото: Changan UNI-S" aria-haspopup="dialog">
-              <img src="assets/work-changan-studio.webp" alt="Светлый Changan UNI-S с тёмной тонировкой задней полусферы и табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: Range Rover" aria-haspopup="dialog">
+              <img src="assets/car-photos/range-rover.webp" alt="Матовый графитовый Range Rover с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
               <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
             </button>
-            <figcaption>
-              <span class="work-title">Changan UNI-S</span>
-              <span class="work-tag">Тонирование задней полусферы</span>
-            </figcaption>
+            <figcaption class="work-title">Range Rover</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: BMW X5" aria-haspopup="dialog">
+              <img src="assets/car-photos/bmw-x5-g05.webp" alt="Тёмно-синий BMW X5 с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">BMW X5</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: BMW X6" aria-haspopup="dialog">
+              <img src="assets/car-photos/bmw-x6-f16.webp" alt="Белый BMW X6 с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">BMW X6</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: Infiniti Q50" aria-haspopup="dialog">
+              <img src="assets/car-photos/infiniti-q50.webp" alt="Бордовый Infiniti Q50 с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">Infiniti Q50</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: Mercedes-Benz E-Class" aria-haspopup="dialog">
+              <img src="assets/car-photos/mercedes-e-class.webp" alt="Чёрный Mercedes-Benz E-Class с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">Mercedes-Benz E-Class</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: BMW 3 Series F30" aria-haspopup="dialog">
+              <img src="assets/car-photos/bmw-3-f30.webp" alt="Синий BMW 3 Series F30 с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">BMW 3 Series F30</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: Audi A4" aria-haspopup="dialog">
+              <img src="assets/car-photos/audi-a4.webp" alt="Чёрный Audi A4 с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">Audi A4</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: BMW 5 Series" aria-haspopup="dialog">
+              <img src="assets/car-photos/bmw-5-f10.webp" alt="Белый BMW 5 Series с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">BMW 5 Series</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: Lexus GS" aria-haspopup="dialog">
+              <img src="assets/car-photos/lexus-gs.webp" alt="Чёрный Lexus GS с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">Lexus GS</figcaption>
+          </figure>
+
+          <figure class="work">
+            <button type="button" class="work-photo" aria-label="Увеличить фото: BMW 3 Series G20" aria-haspopup="dialog">
+              <img src="assets/car-photos/bmw-3-g20.webp" alt="Матовый фиолетовый BMW 3 Series G20 с табличкой Н&amp;Н" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="photo-zoom" aria-hidden="true"><svg class="icon"><use href="#ic-maximize"/></svg></span>
+            </button>
+            <figcaption class="work-title">BMW 3 Series G20</figcaption>
           </figure>
         </div>
         <p class="works-note">Фон и номерные таблички на фото автомобилей обработаны.</p>
@@ -3164,8 +3198,7 @@
       const btn = workButtons[currentWork];
       const img = btn.querySelector('img');
       const title = btn.closest('.work').querySelector('.work-title').textContent;
-      const tag = btn.closest('.work').querySelector('.work-tag').textContent;
-      lightboxTitle.textContent = title + ' · ' + tag;
+      lightboxTitle.textContent = title;
       lightboxCount.textContent = (currentWork + 1) + ' / ' + workButtons.length;
       lightboxImage.alt = img.alt;
       lightboxImage.src = img.currentSrc || img.src;
